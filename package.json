@@ -5,8 +5,8 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "export $(grep -v '^#' .env | xargs) && node server.js",
-    "dev": "export $(grep -v '^#' .env | xargs) && node --watch server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
