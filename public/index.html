@@ -295,6 +295,91 @@ tr:hover td { background: var(--surface2); }
 /* PANEL TABS in chat */
 .panel-modes { display: none; }
 .panel-modes.visible { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+
+/* MOBILE NAV BAR */
+.mobile-nav { display: none; }
+
+/* ── MOBILE RESPONSIVE ───────────────────────────────────── */
+@media (max-width: 768px) {
+  html, body { overflow: hidden; }
+
+  /* Layout: stack vertically, leave room for bottom nav */
+  .app { grid-template-rows: 48px 1fr 56px; height: 100dvh; }
+  .main { grid-template-columns: 1fr; overflow: hidden; }
+
+  /* Topbar: compact */
+  .topbar { padding: 0 14px; }
+  .nav-tabs { display: none; }
+  .topbar-right .chip:not(.live) { display: none; }
+  .logo-text { font-size: 14px; }
+
+  /* Panels: full screen, toggle via JS */
+  .dash-panel { padding: 14px; gap: 12px; }
+  .chat-panel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    display: none;
+    position: absolute;
+    inset: 48px 0 56px 0;
+    z-index: 10;
+  }
+  .chat-panel.mobile-active { display: flex; }
+  .dash-panel.mobile-hidden { display: none; }
+
+  /* KPIs: 2x2 grid */
+  .kpi-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-card { padding: 12px; }
+  .kpi-value { font-size: 22px; }
+  .kpi-label { font-size: 9px; }
+  .kpi-delta { font-size: 10px; }
+  .kpi-icon { font-size: 15px; margin-bottom: 6px; }
+
+  /* Charts: stack */
+  .charts-grid { grid-template-columns: 1fr; gap: 10px; }
+  .bottom-grid { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Chart height reduced */
+  .chart-card canvas { max-height: 160px; }
+
+  /* Table: smaller text */
+  td, th { padding: 6px 7px; font-size: 11px; }
+
+  /* Chat header */
+  .chat-header { padding: 10px 12px; }
+  .mode-toggle { gap: 2px; }
+  .mode-btn { padding: 5px 8px; font-size: 10px; }
+
+  /* Story messages */
+  .story-messages { padding: 10px; }
+  .story-card-body { padding: 12px; }
+  .story-headline { font-size: 12px; }
+  .story-text { font-size: 11px; }
+
+  /* Input */
+  .chat-input-area { padding: 10px; }
+  .chat-input { font-size: 13px; padding: 10px 12px; }
+  .send-btn { padding: 10px 12px; font-size: 11px; }
+
+  /* Bottom nav */
+  .mobile-nav {
+    display: flex;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    grid-row: 3;
+  }
+  .mobile-nav-btn {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px;
+    border: none; background: transparent;
+    color: var(--muted); cursor: pointer;
+    font-size: 9px; font-family: var(--font-mono);
+    text-transform: uppercase; letter-spacing: 0.06em;
+    padding: 6px 0;
+    transition: color 0.15s;
+  }
+  .mobile-nav-btn i { font-size: 20px; }
+  .mobile-nav-btn.active { color: var(--accent); }
+}
 </style>
 </head>
 <body>
@@ -483,6 +568,19 @@ tr:hover td { background: var(--surface2); }
     </div>
 
   </div><!-- end main -->
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav">
+    <button class="mobile-nav-btn active" id="mobileNavDash" onclick="mobileSwitch('dash')">
+      <i class="ti ti-chart-bar"></i>
+      Dashboard
+    </button>
+    <button class="mobile-nav-btn" id="mobileNavChat" onclick="mobileSwitch('chat')">
+      <i class="ti ti-sparkles"></i>
+      Análisis IA
+    </button>
+  </nav>
+
 </div><!-- end app -->
 
 <script>
@@ -822,6 +920,26 @@ function renderStory(stmt, r, isPersona) {
       </div>
     </div>`;
   msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ── MOBILE NAV ────────────────────────────────────────────
+function mobileSwitch(panel) {
+  const dash = document.getElementById('dashPanel');
+  const chat = document.querySelector('.chat-panel');
+  const btnDash = document.getElementById('mobileNavDash');
+  const btnChat = document.getElementById('mobileNavChat');
+
+  if (panel === 'dash') {
+    dash.classList.remove('mobile-hidden');
+    chat.classList.remove('mobile-active');
+    btnDash.classList.add('active');
+    btnChat.classList.remove('active');
+  } else {
+    dash.classList.add('mobile-hidden');
+    chat.classList.add('mobile-active');
+    btnChat.classList.add('active');
+    btnDash.classList.remove('active');
+  }
 }
 
 // ── INIT ──────────────────────────────────────────────────
