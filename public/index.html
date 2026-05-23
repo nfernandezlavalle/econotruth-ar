@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argentina — Panel Económico</title>
+<title>EconoTruth — Que no te engañen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
@@ -20,251 +20,173 @@
   --muted: #5a6580;
   --muted2: #8a96b0;
   --accent: #3d8bff;
-  --accent2: #1a5ccc;
   --green: #3dd68c;
   --red: #ff5f5f;
   --amber: #ffb347;
-  --teal: #2dd4bf;
   --purple: #a78bfa;
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --font-mono: 'DM Mono', monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; }
+html, body { height: 100%; }
 body { font-family: var(--font-body); background: var(--bg); color: var(--text); font-size: 13px; }
+::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
 
-/* SCROLLBAR */
-::-webkit-scrollbar { width: 4px; height: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+/* ── APP SHELL ─────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
 
-/* LAYOUT */
-.app { display: grid; grid-template-rows: 52px 1fr; height: 100vh; }
-.main { display: grid; grid-template-columns: 1fr 380px; overflow: hidden; }
-.dash-panel { overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
-.chat-panel { border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; background: var(--surface); }
-
-/* TOPBAR */
+/* ── TOPBAR ────────────────────────────────────────────── */
 .topbar {
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  flex-shrink: 0; height: 48px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 24px;
-  grid-column: 1 / -1;
+  padding: 0 18px;
 }
-.topbar-left { display: flex; align-items: center; gap: 16px; }
-.logo-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
-.logo-mark svg { width: 16px; height: 16px; fill: #fff; }
-.logo-text { font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.logo-mark svg { width: 14px; height: 14px; fill: #fff; }
+.logo-text { font-family: var(--font-display); font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
 .logo-text span { color: var(--accent); }
-.nav-tabs { display: flex; gap: 2px; margin-left: 24px; }
-.nav-tab { padding: 6px 14px; font-size: 12px; border-radius: 6px; cursor: pointer; color: var(--muted); transition: all 0.15s; font-family: var(--font-body); border: none; background: transparent; }
-.nav-tab:hover { color: var(--text); background: var(--surface3); }
-.nav-tab.active { color: var(--accent); background: rgba(61,139,255,0.1); }
-.topbar-right { display: flex; align-items: center; gap: 10px; }
-.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: glow 2s infinite; }
-@keyframes glow { 0%,100%{opacity:1} 50%{opacity:0.4} }
-.chip { font-family: var(--font-mono); font-size: 10px; padding: 4px 10px; border-radius: 5px; background: var(--surface3); color: var(--muted2); border: 1px solid var(--border); }
+.topbar-chips { display: flex; align-items: center; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 9px; padding: 3px 8px; border-radius: 4px; background: var(--surface3); color: var(--muted2); border: 1px solid var(--border); }
 .chip.live { background: rgba(61,214,140,0.08); color: var(--green); border-color: rgba(61,214,140,0.2); }
+.status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 5px var(--green); animation: glow 2s infinite; }
+@keyframes glow { 0%,100%{opacity:1} 50%{opacity:.4} }
 
-/* KPI ROW */
-.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.kpi-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  position: relative;
-  overflow: hidden;
-  transition: border-color 0.2s;
-}
-.kpi-card::before {
-  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-  border-radius: 12px 12px 0 0;
-}
-.kpi-card.green::before { background: var(--green); }
-.kpi-card.red::before { background: var(--red); }
-.kpi-card.amber::before { background: var(--amber); }
-.kpi-card.blue::before { background: var(--accent); }
-.kpi-card:hover { border-color: var(--border2); }
-.kpi-icon { font-size: 18px; margin-bottom: 10px; }
-.kpi-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--font-mono); margin-bottom: 6px; }
-.kpi-value { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
-.kpi-value.green { color: var(--green); }
-.kpi-value.red { color: var(--red); }
-.kpi-value.amber { color: var(--amber); }
-.kpi-value.blue { color: var(--accent); }
-.kpi-delta { font-size: 11px; color: var(--muted2); display: flex; align-items: center; gap: 4px; }
+/* ── MAIN ──────────────────────────────────────────────── */
+.main { flex: 1; overflow: hidden; position: relative; }
+.tab-panel { position: absolute; inset: 0; overflow-y: auto; display: none; flex-direction: column; }
+.tab-panel.active { display: flex; }
 
-/* CHART CARDS */
-.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.chart-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 18px;
+/* ── TABLERO TAB ───────────────────────────────────────── */
+.hero {
+  text-align: center; padding: 32px 20px 20px;
+  flex-shrink: 0;
 }
-.chart-card.wide { grid-column: 1 / -1; }
-.card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
-.card-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text); }
-.card-sub { font-size: 11px; color: var(--muted); margin-top: 3px; font-family: var(--font-mono); }
-.legend { display: flex; gap: 14px; flex-wrap: wrap; }
-.leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted2); }
-.leg-sq { width: 8px; height: 8px; border-radius: 2px; }
-.leg-line { width: 16px; height: 2px; }
-.leg-dash { width: 16px; height: 2px; background: repeating-linear-gradient(90deg,currentColor 0,currentColor 4px,transparent 4px,transparent 7px); }
-
-/* BOTTOM ROW */
-.bottom-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; }
-
-/* TABLE */
-.filter-bar { display: flex; gap: 8px; margin-bottom: 14px; align-items: center; }
-.search-input {
-  flex: 1; background: var(--surface2); border: 1px solid var(--border);
-  border-radius: 7px; padding: 7px 12px; font-size: 12px;
-  color: var(--text); outline: none; font-family: var(--font-body);
-  transition: border-color 0.15s;
+.hero-title {
+  font-family: var(--font-display); font-size: clamp(32px, 8vw, 52px);
+  font-weight: 800; letter-spacing: 0.04em; line-height: 1;
+  color: var(--text);
 }
-.search-input:focus { border-color: var(--accent); }
-.search-input::placeholder { color: var(--muted); }
-.filter-btn {
+.hero-title span { color: var(--accent); }
+.hero-sub {
+  font-family: var(--font-mono); font-size: clamp(11px, 3vw, 14px);
+  color: var(--muted2); margin-top: 8px; text-transform: lowercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── DATA CARDS GRID ───────────────────────────────────── */
+.cards-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; padding: 0 14px 20px;
+  flex-shrink: 0;
+}
+.data-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  min-width: 0;
+}
+.card-var-select {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border);
+  color: var(--text); border-radius: 7px; padding: 6px 8px;
+  font-size: 11px; font-family: var(--font-display); font-weight: 700;
+  cursor: pointer; outline: none; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235a6580' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center;
+  padding-right: 24px;
+}
+.card-big-value {
+  font-family: var(--font-display); font-size: clamp(24px, 6vw, 32px);
+  font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+}
+.card-big-value.green { color: var(--green); }
+.card-big-value.red { color: var(--red); }
+.card-big-value.amber { color: var(--amber); }
+.card-big-value.blue { color: var(--accent); }
+.card-delta { font-size: 10px; color: var(--muted2); font-family: var(--font-mono); margin-top: -6px; }
+.card-chart-wrap { position: relative; width: 100%; height: 110px; }
+.card-selects-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.card-sub-select {
   background: var(--surface2); border: 1px solid var(--border);
-  color: var(--muted2); border-radius: 7px; padding: 7px 12px;
-  font-size: 11px; cursor: pointer; font-family: var(--font-mono);
-  transition: all 0.15s;
+  color: var(--muted2); border-radius: 6px; padding: 5px 6px;
+  font-size: 10px; font-family: var(--font-mono); cursor: pointer;
+  outline: none; width: 100%; -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'%3E%3Cpath d='M1 1l3 3 3-3' stroke='%235a6580' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 5px center;
+  padding-right: 18px;
 }
-.filter-btn.active { background: rgba(61,139,255,0.1); border-color: rgba(61,139,255,0.3); color: var(--accent); }
-table { width: 100%; border-collapse: collapse; }
-th {
-  font-size: 10px; color: var(--muted); text-align: left;
-  padding: 6px 10px; border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em;
-  font-weight: 400;
-}
-td { padding: 8px 10px; color: var(--muted2); border-bottom: 1px solid var(--border); font-size: 12px; }
-td:first-child { color: var(--text); font-weight: 500; }
-tr:last-child td { border-bottom: none; }
-tr:hover td { background: var(--surface2); }
-.t-green { color: var(--green); }
-.t-red { color: var(--red); }
-.t-amber { color: var(--amber); }
+.card-sub-select:disabled { opacity: 0.35; cursor: default; }
 
-/* REGION BARS */
-.region-item { margin-bottom: 10px; }
-.region-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.region-name { font-size: 12px; color: var(--muted2); }
-.region-val { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-.region-track { background: var(--surface2); border-radius: 3px; height: 4px; }
-.region-fill { height: 4px; border-radius: 3px; transition: width 0.6s ease; }
+/* Frequency row has 3 cols */
+.card-selects-row.three { grid-template-columns: 1fr 1fr 1fr; }
 
-/* CHAT PANEL */
-.chat-header {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  display: flex; flex-direction: column; gap: 10px;
-  background: var(--surface2);
+/* ── CONVERSACIÓN TAB ──────────────────────────────────── */
+.chat-tab { display: flex; flex-direction: column; height: 100%; }
+.messages-list {
+  flex: 1; overflow-y: auto; padding: 14px; display: flex;
+  flex-direction: column; gap: 12px;
 }
-.chat-header-top { display: flex; align-items: center; justify-content: space-between; }
-.chat-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; }
-.mode-toggle { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: 8px; padding: 3px; gap: 3px; }
-.mode-btn {
-  padding: 6px 10px; font-size: 11px; border-radius: 5px;
-  border: none; cursor: pointer; background: transparent;
-  color: var(--muted); transition: all 0.15s; font-family: var(--font-body);
-  display: flex; align-items: center; justify-content: center; gap: 5px;
-}
-.mode-btn.active { background: var(--surface3); color: var(--text); }
-
-/* PERSONAS */
-.persona-scroll { overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
-.persona-card {
-  border: 1px solid var(--border); border-radius: 10px;
-  padding: 11px 13px; cursor: pointer; transition: all 0.15s;
-  background: var(--bg);
-}
-.persona-card:hover { border-color: var(--border2); background: var(--surface2); }
-.persona-card.selected { border-color: var(--accent); background: rgba(61,139,255,0.06); }
-.persona-top { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
-.persona-emoji { font-size: 22px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--surface2); border-radius: 8px; }
-.persona-name { font-size: 12px; font-weight: 500; color: var(--text); font-family: var(--font-display); }
-.persona-role { font-size: 10px; color: var(--muted); margin-top: 2px; }
-.persona-tags { display: flex; gap: 4px; flex-wrap: wrap; }
-.tag { font-size: 9px; padding: 2px 7px; border-radius: 4px; font-family: var(--font-mono); }
-.tag-blue { background: rgba(61,139,255,0.1); color: #63b3ed; }
-.tag-red { background: rgba(255,95,95,0.1); color: #fc8181; }
-.tag-green { background: rgba(61,214,140,0.1); color: #68d391; }
-.tag-amber { background: rgba(255,179,71,0.1); color: #f6ad55; }
-.tag-purple { background: rgba(167,139,250,0.1); color: #a78bfa; }
-
-/* QUICK CHIPS */
-.quick-section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
-.quick-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); margin-bottom: 8px; }
-.chips-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
-.q-chip {
-  background: var(--bg); border: 1px solid var(--border);
-  border-radius: 20px; padding: 4px 11px; font-size: 11px;
-  color: var(--muted2); cursor: pointer; transition: all 0.15s;
-  font-family: var(--font-body);
-}
-.q-chip:hover { border-color: var(--accent); color: var(--text); }
-
-/* STORY AREA */
-.story-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.placeholder-msg {
+.chat-placeholder {
   flex: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center;
-  padding: 24px; gap: 10px;
+  padding: 24px; gap: 8px; color: var(--muted);
 }
-.placeholder-icon { font-size: 36px; color: var(--surface3); margin-bottom: 4px; }
-.placeholder-title { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--muted); }
-.placeholder-sub { font-size: 12px; color: var(--muted); line-height: 1.7; max-width: 240px; }
+.chat-placeholder i { font-size: 32px; color: var(--surface3); margin-bottom: 4px; }
+.chat-placeholder h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.chat-placeholder p { font-size: 12px; line-height: 1.6; max-width: 240px; }
 
-/* STORY CARD */
-.story-card {
+/* Message bubbles */
+.msg { display: flex; flex-direction: column; gap: 6px; animation: fadeUp 0.25s ease; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+.msg-user { align-items: flex-end; }
+.msg-ai { align-items: flex-start; }
+.msg-bubble {
+  max-width: 88%; padding: 10px 13px;
+  border-radius: 14px; font-size: 12px; line-height: 1.7;
+}
+.msg-user .msg-bubble { background: var(--accent); color: #fff; border-radius: 14px 14px 4px 14px; }
+.msg-ai .msg-bubble {
   background: var(--surface2); border: 1px solid var(--border);
-  border-radius: 12px; overflow: hidden;
-  animation: fadeUp 0.3s ease;
+  color: var(--muted2); border-radius: 14px 14px 14px 4px;
+  width: 100%; max-width: 100%;
 }
-@keyframes fadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
-.story-card-header {
-  padding: 12px 14px; border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.verdict-pill { padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 700; font-family: var(--font-mono); letter-spacing: 0.05em; }
+.msg-bubble strong { color: var(--text); font-weight: 500; }
+.msg-meta { font-size: 9px; color: var(--muted); font-family: var(--font-mono); padding: 0 4px; display: flex; align-items: center; gap: 5px; }
+
+/* Verdict pill in messages */
+.msg-verdict { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 9px; font-weight: 700; font-family: var(--font-mono); letter-spacing: 0.05em; margin-bottom: 8px; }
 .v-true { background: rgba(61,214,140,0.1); color: var(--green); border: 1px solid rgba(61,214,140,0.2); }
 .v-false { background: rgba(255,95,95,0.1); color: var(--red); border: 1px solid rgba(255,95,95,0.2); }
 .v-partial { background: rgba(255,179,71,0.1); color: var(--amber); border: 1px solid rgba(255,179,71,0.2); }
-.story-card-body { padding: 14px; }
-.story-headline { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
-.stmt-quote { background: var(--bg); border-left: 2px solid var(--accent); padding: 8px 11px; border-radius: 0 6px 6px 0; font-size: 11px; color: var(--muted2); margin-bottom: 12px; font-style: italic; }
-.data-pills { display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0; }
-.d-pill { padding: 4px 10px; border-radius: 20px; font-size: 10px; font-family: var(--font-mono); }
-.d-good { background: rgba(61,214,140,0.08); color: var(--green); border: 1px solid rgba(61,214,140,0.15); }
-.d-bad { background: rgba(255,95,95,0.08); color: var(--red); border: 1px solid rgba(255,95,95,0.15); }
-.d-warn { background: rgba(255,179,71,0.08); color: var(--amber); border: 1px solid rgba(255,179,71,0.15); }
-.d-neutral { background: var(--surface3); color: var(--muted2); border: 1px solid var(--border); }
-.story-text { font-size: 12px; line-height: 1.8; color: var(--muted2); }
-.story-text strong { color: var(--text); font-weight: 500; }
-.mini-bars { margin: 12px 0; }
-.mini-bars-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); margin-bottom: 8px; }
-.mini-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.mini-bar-name { font-size: 11px; color: var(--muted2); width: 110px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mini-track { flex: 1; background: var(--bg); border-radius: 2px; height: 4px; }
-.mini-fill { height: 4px; border-radius: 2px; }
-.mini-num { font-family: var(--font-mono); font-size: 10px; color: var(--muted); width: 28px; text-align: right; }
-.cherry-note { margin-top: 10px; background: rgba(61,139,255,0.05); border: 1px solid rgba(61,139,255,0.15); border-radius: 6px; padding: 7px 10px; font-size: 10px; color: #63b3ed; line-height: 1.5; }
-.src-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-.src-tag { font-size: 10px; color: var(--muted); display: flex; align-items: center; gap: 3px; font-family: var(--font-mono); }
-.persona-header { display: flex; align-items: center; gap: 8px; }
-.persona-mini-avatar { font-size: 18px; width: 28px; height: 28px; background: var(--surface3); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
 
-/* INPUT */
-.chat-input-area { padding: 12px; border-top: 1px solid var(--border); background: var(--surface2); }
-.input-row { display: flex; gap: 8px; align-items: center; }
+/* Inline charts in conversation */
+.conv-charts { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.conv-chart-card {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px;
+}
+.conv-chart-title { font-size: 10px; color: var(--muted2); font-family: var(--font-mono); margin-bottom: 6px; }
+.conv-chart-wrap { position: relative; width: 100%; height: 100px; }
+
+/* Loading */
+.msg-loading .msg-bubble { display: flex; align-items: center; gap: 10px; }
+.loading-dots { display: flex; gap: 4px; }
+.loading-dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: ldot 1.2s infinite; }
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes ldot { 0%,80%,100%{opacity:.15;transform:scale(.8)} 40%{opacity:1;transform:scale(1)} }
+
+/* Chat input area */
+.chat-input-area {
+  flex-shrink: 0; padding: 10px 14px 12px;
+  border-top: 1px solid var(--border); background: var(--surface2);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.chat-input-row { display: flex; gap: 8px; }
 .chat-input {
   flex: 1; background: var(--bg); border: 1px solid var(--border);
-  border-radius: 8px; padding: 9px 13px; font-size: 12px;
+  border-radius: 10px; padding: 10px 13px; font-size: 13px;
   color: var(--text); outline: none; font-family: var(--font-body);
   transition: border-color 0.15s;
 }
@@ -272,114 +194,45 @@ tr:hover td { background: var(--surface2); }
 .chat-input::placeholder { color: var(--muted); }
 .send-btn {
   background: var(--accent); color: #fff; border: none;
-  border-radius: 8px; padding: 9px 14px; font-size: 12px;
-  cursor: pointer; display: flex; align-items: center; gap: 5px;
-  font-family: var(--font-body); transition: opacity 0.15s; white-space: nowrap;
+  border-radius: 10px; padding: 10px 14px; font-size: 12px;
+  cursor: pointer; font-family: var(--font-body);
+  display: flex; align-items: center; gap: 5px;
+  transition: opacity 0.15s; white-space: nowrap; flex-shrink: 0;
 }
 .send-btn:hover { opacity: 0.85; }
 .send-btn:disabled { opacity: 0.35; cursor: default; }
-
-/* LOADING */
-.loading-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; align-items: center; gap: 12px; }
-.loading-dots { display: flex; gap: 5px; }
-.loading-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: ldot 1.2s infinite; }
-.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes ldot { 0%,80%,100%{opacity:0.15;transform:scale(0.8)} 40%{opacity:1;transform:scale(1)} }
-.loading-txt { font-size: 12px; color: var(--muted2); font-style: italic; }
-
-/* TAB PANELS */
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
-/* PANEL TABS in chat */
-.panel-modes { display: none; }
-.panel-modes.visible { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
-
-/* MOBILE NAV BAR */
-.mobile-nav { display: none; }
-
-/* ── MOBILE RESPONSIVE ───────────────────────────────────── */
-@media (max-width: 768px) {
-  html, body { overflow: hidden; }
-
-  /* Layout: stack vertically, leave room for bottom nav */
-  .app { grid-template-rows: 48px 1fr 56px; height: 100dvh; }
-  .main { grid-template-columns: 1fr; overflow: hidden; }
-
-  /* Topbar: compact */
-  .topbar { padding: 0 14px; }
-  .nav-tabs { display: none; }
-  .topbar-right .chip:not(.live) { display: none; }
-  .logo-text { font-size: 14px; }
-
-  /* Panels: full screen, toggle via JS */
-  .dash-panel { padding: 14px; gap: 12px; }
-  .chat-panel {
-    border-left: none;
-    border-top: 1px solid var(--border);
-    display: none;
-    position: absolute;
-    inset: 48px 0 56px 0;
-    z-index: 10;
-  }
-  .chat-panel.mobile-active { display: flex; }
-  .dash-panel.mobile-hidden { display: none; }
-
-  /* KPIs: 2x2 grid */
-  .kpi-row { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .kpi-card { padding: 12px; }
-  .kpi-value { font-size: 22px; }
-  .kpi-label { font-size: 9px; }
-  .kpi-delta { font-size: 10px; }
-  .kpi-icon { font-size: 15px; margin-bottom: 6px; }
-
-  /* Charts: stack */
-  .charts-grid { grid-template-columns: 1fr; gap: 10px; }
-  .bottom-grid { grid-template-columns: 1fr; gap: 10px; }
-
-  /* Chart height reduced */
-  .chart-card canvas { max-height: 160px; }
-
-  /* Table: smaller text */
-  td, th { padding: 6px 7px; font-size: 11px; }
-
-  /* Chat header */
-  .chat-header { padding: 10px 12px; }
-  .mode-toggle { gap: 2px; }
-  .mode-btn { padding: 5px 8px; font-size: 10px; }
-
-  /* Story messages */
-  .story-messages { padding: 10px; }
-  .story-card-body { padding: 12px; }
-  .story-headline { font-size: 12px; }
-  .story-text { font-size: 11px; }
-
-  /* Input */
-  .chat-input-area { padding: 10px; }
-  .chat-input { font-size: 13px; padding: 10px 12px; }
-  .send-btn { padding: 10px 12px; font-size: 11px; }
-
-  /* Bottom nav */
-  .mobile-nav {
-    display: flex;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    grid-row: 3;
-  }
-  .mobile-nav-btn {
-    flex: 1; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 3px;
-    border: none; background: transparent;
-    color: var(--muted); cursor: pointer;
-    font-size: 9px; font-family: var(--font-mono);
-    text-transform: uppercase; letter-spacing: 0.06em;
-    padding: 6px 0;
-    transition: color 0.15s;
-  }
-  .mobile-nav-btn i { font-size: 20px; }
-  .mobile-nav-btn.active { color: var(--accent); }
+.persona-row { display: flex; align-items: center; gap: 8px; }
+.persona-label { font-size: 10px; color: var(--muted); font-family: var(--font-mono); white-space: nowrap; flex-shrink: 0; }
+.persona-select {
+  flex: 1; background: var(--bg); border: 1px solid var(--border);
+  color: var(--muted2); border-radius: 8px; padding: 7px 10px;
+  font-size: 11px; font-family: var(--font-body); cursor: pointer; outline: none;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235a6580' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
+  padding-right: 28px;
 }
+
+/* ── BOTTOM NAV ────────────────────────────────────────── */
+.bottom-nav {
+  flex-shrink: 0; height: 56px;
+  background: var(--surface); border-top: 1px solid var(--border);
+  display: flex;
+}
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3px;
+  border: none; background: transparent; color: var(--muted);
+  cursor: pointer; font-size: 9px; font-family: var(--font-mono);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  transition: color 0.15s;
+}
+.nav-btn i { font-size: 20px; }
+.nav-btn.active { color: var(--accent); }
+
+/* ── SELECT OPTION COLORS ──────────────────────────────── */
+select option { background: #131926; color: #e8edf5; }
+select option:disabled { color: #3a4560; }
 </style>
 </head>
 <body>
@@ -387,475 +240,516 @@ tr:hover td { background: var(--surface2); }
 
   <!-- TOPBAR -->
   <header class="topbar">
-    <div class="topbar-left">
+    <div class="brand">
       <div class="logo-mark">
         <svg viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1zm0 2.2l4.5 2.6-4.5 2.6L3.5 5.8 8 3.2zM2.5 7.2l5 2.9v3.7L2.5 11V7.2zm6 6.6V9.7l5-2.9V11l-5 2.8z"/></svg>
       </div>
-      <span class="logo-text">ECO<span>AR</span></span>
-      <nav class="nav-tabs">
-        <button class="nav-tab active" onclick="switchTab('macro',this)">Macro</button>
-        <button class="nav-tab" onclick="switchTab('finanzas',this)">Finanzas</button>
-        <button class="nav-tab" onclick="switchTab('sectorial',this)">Sectorial</button>
-        <button class="nav-tab" onclick="switchTab('regional',this)">Regional</button>
-      </nav>
+      <span class="logo-text">ECONO<span>TRUTH</span></span>
     </div>
-    <div class="topbar-right">
+    <div class="topbar-chips">
       <div class="status-dot"></div>
       <span class="chip live">EN VIVO</span>
       <span class="chip">Mayo 2026</span>
-      <span class="chip">Datos simulados</span>
     </div>
   </header>
 
-  <div class="main">
-    <!-- DASHBOARD PANEL -->
-    <div class="dash-panel" id="dashPanel">
+  <!-- MAIN -->
+  <main class="main">
 
-      <!-- KPIs -->
-      <div class="kpi-row">
-        <div class="kpi-card green">
-          <div class="kpi-icon">📈</div>
-          <div class="kpi-label">PBI var. anual</div>
-          <div class="kpi-value green">+2.8%</div>
-          <div class="kpi-delta"><i class="ti ti-arrow-up-right" style="color:var(--green)"></i> +0.4pp vs trim. ant.</div>
-        </div>
-        <div class="kpi-card amber">
-          <div class="kpi-icon">🔥</div>
-          <div class="kpi-label">Inflación IPC anual</div>
-          <div class="kpi-value amber">142.3%</div>
-          <div class="kpi-delta"><i class="ti ti-arrow-down-right" style="color:var(--green)"></i> –18pp vs 2025</div>
-        </div>
-        <div class="kpi-card red">
-          <div class="kpi-icon">👥</div>
-          <div class="kpi-label">Desempleo</div>
-          <div class="kpi-value red">7.1%</div>
-          <div class="kpi-delta"><i class="ti ti-arrow-up-right" style="color:var(--red)"></i> +0.3pp intertrimestral</div>
-        </div>
-        <div class="kpi-card blue">
-          <div class="kpi-icon">🏦</div>
-          <div class="kpi-label">Reservas BCRA</div>
-          <div class="kpi-value blue">$28.4B</div>
-          <div class="kpi-delta"><i class="ti ti-arrow-up-right" style="color:var(--green)"></i> +$3.1B en 3 meses</div>
-        </div>
+    <!-- ── TABLERO CENTRAL ─────────────────────────── -->
+    <div id="tabTablero" class="tab-panel active">
+
+      <div class="hero">
+        <h1 class="hero-title">ECONO<span>TRUTH</span></h1>
+        <p class="hero-sub">que no te engañen</p>
       </div>
 
-      <!-- CHARTS -->
-      <div class="charts-grid">
-        <div class="chart-card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Inflación mensual (IPC)</div>
-              <div class="card-sub">Var. % mensual — 2024–2026</div>
-            </div>
-            <div class="legend">
-              <div class="leg"><div class="leg-sq" style="background:var(--accent)"></div>IPC general</div>
-              <div class="leg"><div class="leg-dash" style="color:var(--amber)"></div>Alimentos</div>
-            </div>
+      <div class="cards-grid">
+
+        <!-- Card 1 -->
+        <div class="data-card">
+          <select class="card-var-select" id="var1" onchange="updateCard(1)">
+            <option value="ipc" selected>Inflación IPC</option>
+            <option value="pbi">Crecimiento PBI</option>
+            <option value="desempleo">Desempleo</option>
+            <option value="reservas">Reservas BCRA</option>
+          </select>
+          <div>
+            <div class="card-big-value blue" id="val1">—</div>
+            <div class="card-delta" id="delta1">—</div>
           </div>
-          <div style="position:relative;width:100%;height:190px;">
-            <canvas id="inflChart" role="img" aria-label="Inflación mensual Argentina 2024-2026">Tendencia descendente desde pico de 25% mensual en dic 2023 a 2.1% en mayo 2026.</canvas>
+          <div class="card-chart-wrap">
+            <canvas id="chart1"></canvas>
+          </div>
+          <div class="card-selects-row three">
+            <select class="card-sub-select" id="per1" onchange="updateCard(1)">
+              <option value="all">Todo</option>
+              <option value="2y">2 años</option>
+              <option value="1y">1 año</option>
+            </select>
+            <select class="card-sub-select" id="frec1" onchange="updateCard(1)">
+              <option value="monthly">Mensual</option>
+              <option value="quarterly">Trimest.</option>
+              <option value="annual">Anual</option>
+            </select>
           </div>
         </div>
 
-        <div class="chart-card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Crecimiento del PBI</div>
-              <div class="card-sub">Var. % interanual por trimestre</div>
-            </div>
-            <div class="legend">
-              <div class="leg"><div class="leg-sq" style="background:var(--green)"></div>Expansión</div>
-              <div class="leg"><div class="leg-sq" style="background:var(--red)"></div>Contracción</div>
-            </div>
+        <!-- Card 2 -->
+        <div class="data-card">
+          <select class="card-var-select" id="var2" onchange="updateCard(2)">
+            <option value="ipc">Inflación IPC</option>
+            <option value="pbi" selected>Crecimiento PBI</option>
+            <option value="desempleo">Desempleo</option>
+            <option value="reservas">Reservas BCRA</option>
+          </select>
+          <div>
+            <div class="card-big-value green" id="val2">—</div>
+            <div class="card-delta" id="delta2">—</div>
           </div>
-          <div style="position:relative;width:100%;height:190px;">
-            <canvas id="pbiChart" role="img" aria-label="PBI trimestral Argentina, recuperación desde 2025">Recuperación desde -5.1% Q1 2024 hasta +2.8% Q1 2026.</canvas>
+          <div class="card-chart-wrap">
+            <canvas id="chart2"></canvas>
+          </div>
+          <div class="card-selects-row three">
+            <select class="card-sub-select" id="per2" onchange="updateCard(2)">
+              <option value="all">Todo</option>
+              <option value="2y">2 años</option>
+              <option value="1y">1 año</option>
+            </select>
+            <select class="card-sub-select" id="frec2" onchange="updateCard(2)">
+              <option value="monthly">Mensual</option>
+              <option value="quarterly" selected>Trimest.</option>
+              <option value="annual">Anual</option>
+            </select>
           </div>
         </div>
+
       </div>
+    </div><!-- end tabTablero -->
 
-      <!-- BOTTOM -->
-      <div class="bottom-grid">
-        <div class="chart-card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Indicadores provinciales</div>
-              <div class="card-sub">Desempleo, inversión relativa y PBI local</div>
-            </div>
-          </div>
-          <div class="filter-bar">
-            <input class="search-input" id="searchInput" placeholder="Buscar provincia…" oninput="filterTable()">
-            <button class="filter-btn active" id="sortDesBtn" onclick="setSort('des',this)">Desempleo</button>
-            <button class="filter-btn" id="sortInvBtn" onclick="setSort('inv',this)">Inversión</button>
-          </div>
-          <div style="overflow-x:auto;">
-            <table id="provTable">
-              <thead><tr><th>Provincia</th><th>Desempleo</th><th>Inversión</th><th>PBI local</th><th>Var.</th></tr></thead>
-              <tbody id="provBody"></tbody>
-            </table>
+    <!-- ── CONVERSACIÓN ────────────────────────────── -->
+    <div id="tabChat" class="tab-panel">
+      <div class="chat-tab">
+
+        <div class="messages-list" id="messagesList">
+          <div class="chat-placeholder" id="chatPlaceholder">
+            <i class="ti ti-message-circle-2"></i>
+            <h3>Hacé tu pregunta</h3>
+            <p>Preguntá sobre la economía argentina. La respuesta incluye datos reales y gráficos como evidencia.</p>
           </div>
         </div>
 
-        <div class="chart-card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Exportaciones por sector</div>
-              <div class="card-sub">Participación % — 2026</div>
-            </div>
+        <div class="chat-input-area">
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" placeholder="¿Cómo está la inflación en 2026?" onkeydown="if(event.key==='Enter')sendMessage()">
+            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+              <i class="ti ti-send"></i> Enviar
+            </button>
           </div>
-          <div style="position:relative;width:100%;height:180px;">
-            <canvas id="expChart" role="img" aria-label="Exportaciones argentinas por sector 2026">Soja 33%, industria 24%, minería 14%, petróleo 11%, otros agro 10%, servicios 8%.</canvas>
-          </div>
-          <div style="margin-top:16px;">
-            <div class="mini-bars-label">Inversión relativa por región</div>
-            <div id="regionBars"></div>
+          <div class="persona-row">
+            <span class="persona-label">Responde como:</span>
+            <select class="persona-select" id="personaSelect">
+              <option value="analista">🔍 Analista objetivo</option>
+              <option value="milei">🦁 Javier Milei</option>
+              <option value="cfk">✊ Cristina Fernández</option>
+              <option value="bullrich">⚖️ Patricia Bullrich</option>
+              <option value="massa">📊 Sergio Massa</option>
+              <option value="larreta">🏙️ Horacio Larreta</option>
+              <option value="grabois">🔴 Juan Grabois</option>
+            </select>
           </div>
         </div>
+
       </div>
+    </div><!-- end tabChat -->
 
-    </div><!-- end dash-panel -->
+  </main>
 
-    <!-- CHAT PANEL -->
-    <div class="chat-panel">
-      <div class="chat-header">
-        <div class="chat-header-top">
-          <div class="chat-title">Análisis IA</div>
-          <div style="display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);font-family:var(--font-mono);">
-            <i class="ti ti-brain"></i> Claude Sonnet
-          </div>
-        </div>
-        <div class="mode-toggle">
-          <button class="mode-btn active" id="modeFactBtn" onclick="setMode('fact')"><i class="ti ti-shield-check"></i> Fact-check</button>
-          <button class="mode-btn" id="modePersonaBtn" onclick="setMode('persona')"><i class="ti ti-theater"></i> Persona política</button>
-        </div>
-      </div>
-
-      <!-- FACT MODE CHIPS -->
-      <div class="quick-section" id="quickSection">
-        <div class="quick-label">Afirmaciones frecuentes</div>
-        <div class="chips-wrap">
-          <div class="q-chip" onclick="useQuick(this.innerText)">Argentina creció</div>
-          <div class="q-chip" onclick="useQuick(this.innerText)">La inflación está controlada</div>
-          <div class="q-chip" onclick="useQuick(this.innerText)">Desempleo subió</div>
-          <div class="q-chip" onclick="useQuick(this.innerText)">Reservas se recuperaron</div>
-          <div class="q-chip" onclick="useQuick(this.innerText)">Argentina está en recesión</div>
-          <div class="q-chip" onclick="useQuick(this.innerText)">Neuquén lidera</div>
-          <div class="q-chip" onclick="useQuick(this.innerText)">Soja domina exportaciones</div>
-        </div>
-      </div>
-
-      <!-- PERSONA LIST (hidden by default) -->
-      <div id="personaSection" style="display:none;flex:1;overflow:hidden;display:none;flex-direction:column;">
-        <div class="persona-scroll" id="personaList"></div>
-      </div>
-
-      <!-- STORY MESSAGES -->
-      <div class="story-messages" id="storyMessages">
-        <div class="placeholder-msg" id="placeholderMsg">
-          <div class="placeholder-icon"><i class="ti ti-sparkles"></i></div>
-          <div class="placeholder-title">Analizá cualquier afirmación</div>
-          <div class="placeholder-sub">Escribí un statement sobre la economía argentina, o elegí un político para ver cómo armaría su relato con estos datos.</div>
-        </div>
-      </div>
-
-      <!-- INPUT -->
-      <div class="chat-input-area">
-        <div class="input-row">
-          <input class="chat-input" id="stmtInput" placeholder="Escribí una afirmación…" onkeydown="if(event.key==='Enter')analyze()">
-          <button class="send-btn" id="sendBtn" onclick="analyze()"><i class="ti ti-sparkles"></i> Analizar</button>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- end main -->
-
-  <!-- MOBILE BOTTOM NAV -->
-  <nav class="mobile-nav">
-    <button class="mobile-nav-btn active" id="mobileNavDash" onclick="mobileSwitch('dash')">
-      <i class="ti ti-chart-bar"></i>
-      Dashboard
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="btnTablero" onclick="showTab('tablero')">
+      <i class="ti ti-layout-dashboard"></i>
+      <span>Tablero Central</span>
     </button>
-    <button class="mobile-nav-btn" id="mobileNavChat" onclick="mobileSwitch('chat')">
-      <i class="ti ti-sparkles"></i>
-      Análisis IA
+    <button class="nav-btn" id="btnChat" onclick="showTab('chat')">
+      <i class="ti ti-message-circle-2"></i>
+      <span>Conversación</span>
     </button>
   </nav>
 
 </div><!-- end app -->
 
 <script>
-// ── DATA ─────────────────────────────────────────────────────
-const months = ['Ene 24','Mar 24','May 24','Jul 24','Sep 24','Nov 24','Ene 25','Mar 25','May 25','Jul 25','Sep 25','Nov 25','Ene 26','Mar 26','May 26'];
-const ipcGen =  [20.6,11.0,8.8,8.0,12.7,2.4,2.2,3.7,3.1,2.7,2.5,2.4,2.3,2.2,2.1];
-const ipcFood = [23.1,13.2,10.1,9.4,14.2,2.8,2.6,4.1,3.5,3.1,2.9,2.8,2.6,2.5,2.4];
-const pbiQ = ['Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'];
-const pbiV = [-5.1,-4.3,-2.8,-1.2,0.8,2.1,2.5,3.0,2.8];
+// ── DATA ────────────────────────────────────────────────────
+const VARIABLES = {
+  ipc: {
+    label: 'Inflación IPC', unit: '%', chartType: 'line',
+    color: '#3d8bff', bgColor: 'rgba(61,139,255,0.08)',
+    valueClass: 'blue', hasMonthly: true,
+    monthly: {
+      labels: ['Ene 24','Feb 24','Mar 24','Abr 24','May 24','Jun 24','Jul 24','Ago 24','Sep 24','Oct 24','Nov 24','Dic 24','Ene 25','Feb 25','Mar 25','Abr 25','May 25','Jun 25','Jul 25','Ago 25','Sep 25','Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26'],
+      data: [20.6,18.0,11.0,9.0,8.8,8.5,8.0,9.0,12.7,8.0,2.4,2.3,2.2,2.5,3.7,3.4,3.1,2.9,2.7,2.6,2.5,2.4,2.4,2.3,2.3,2.2,2.2,2.1,2.1]
+    },
+    quarterly: {
+      labels: ['Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'],
+      data: [16.5,8.8,9.9,4.2,2.8,3.1,2.6,2.4,2.2]
+    },
+    annual: {
+      labels: ['2022','2023','2024','2025','2026 est.'],
+      data: [94.8,211.4,87.0,29.0,26.0]
+    }
+  },
+  pbi: {
+    label: 'Crecimiento PBI', unit: '%', chartType: 'bar',
+    color: '#3dd68c', bgColor: 'rgba(61,214,140,0.08)',
+    valueClass: 'green', hasMonthly: false,
+    monthly: null,
+    quarterly: {
+      labels: ['Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'],
+      data: [-5.1,-4.3,-2.8,-1.2,0.8,2.1,2.5,3.0,2.8]
+    },
+    annual: {
+      labels: ['2022','2023','2024','2025','2026 est.'],
+      data: [5.0,0.2,-3.5,2.5,3.0]
+    }
+  },
+  desempleo: {
+    label: 'Desempleo', unit: '%', chartType: 'line',
+    color: '#ff5f5f', bgColor: 'rgba(255,95,95,0.08)',
+    valueClass: 'red', hasMonthly: false,
+    monthly: null,
+    quarterly: {
+      labels: ['Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'],
+      data: [7.7,8.9,7.6,6.4,6.9,7.1,7.0,6.8,7.1]
+    },
+    annual: {
+      labels: ['2021','2022','2023','2024','2025','2026 est.'],
+      data: [8.8,6.9,5.7,7.6,6.9,7.1]
+    }
+  },
+  reservas: {
+    label: 'Reservas BCRA', unit: 'B', chartType: 'line',
+    color: '#ffb347', bgColor: 'rgba(255,179,71,0.08)',
+    valueClass: 'amber', hasMonthly: true,
+    monthly: {
+      labels: ['Ene 24','Feb 24','Mar 24','Abr 24','May 24','Jun 24','Jul 24','Ago 24','Sep 24','Oct 24','Nov 24','Dic 24','Ene 25','Feb 25','Mar 25','Abr 25','May 25','Jun 25','Jul 25','Ago 25','Sep 25','Oct 25','Nov 25','Dic 25','Ene 26','Feb 26','Mar 26','Abr 26','May 26'],
+      data: [23.1,24.0,25.1,26.0,27.2,28.0,27.5,26.8,25.9,24.5,23.8,22.1,21.5,22.8,23.5,24.1,24.8,25.5,25.9,26.2,26.8,27.1,27.5,28.0,28.0,28.1,28.2,28.3,28.4]
+    },
+    quarterly: {
+      labels: ['Q1 24','Q2 24','Q3 24','Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26'],
+      data: [24.1,27.1,26.7,23.5,22.6,24.8,26.3,27.5,28.2]
+    },
+    annual: {
+      labels: ['2022','2023','2024','2025','2026 est.'],
+      data: [37.2,21.5,23.5,27.5,28.4]
+    }
+  }
+};
 
-const provinces = [
-  { name:'Buenos Aires', des:8.4, inv:100, pbi:'$48.2B', var:+3.1 },
-  { name:'Córdoba',      des:7.2, inv:78,  pbi:'$18.6B', var:+2.9 },
-  { name:'Santa Fe',     des:6.8, inv:72,  pbi:'$16.1B', var:+2.4 },
-  { name:'Mendoza',      des:6.1, inv:58,  pbi:'$9.3B',  var:+3.8 },
-  { name:'Neuquén',      des:4.1, inv:89,  pbi:'$8.9B',  var:+6.2 },
-  { name:'Tucumán',      des:9.3, inv:35,  pbi:'$5.7B',  var:+1.2 },
-  { name:'Salta',        des:10.1,inv:29,  pbi:'$4.4B',  var:+0.7 },
-  { name:'Chubut',       des:3.9, inv:64,  pbi:'$5.1B',  var:+4.4 },
-  { name:'Entre Ríos',   des:6.4, inv:31,  pbi:'$4.1B',  var:+2.1 },
-  { name:'Misiones',     des:7.8, inv:22,  pbi:'$3.2B',  var:+1.8 },
-  { name:'Jujuy',        des:11.3,inv:44,  pbi:'$2.3B',  var:+5.1 },
-  { name:'San Luis',     des:5.2, inv:41,  pbi:'$2.8B',  var:+2.6 },
-];
+const PERSONAS = {
+  analista: { name: 'Analista objetivo', emoji: '🔍' },
+  milei:    { name: 'Javier Milei',       emoji: '🦁', bio: 'Libertario, defiende el ajuste fiscal. Resalta superávit, baja de inflación mensual y recuperación. Minimiza costos sociales como "dolor necesario".' },
+  cfk:      { name: 'Cristina Fernández', emoji: '✊', bio: 'Peronista opositora. Enfatiza caída del salario real (-18%), desempleo subiendo y pobreza al 38%. Cuestiona legitimidad del ajuste.' },
+  bullrich:  { name: 'Patricia Bullrich',  emoji: '⚖️', bio: 'PRO, Ministra. Celebra estabilización macro y orden fiscal. Compara con caos del gobierno anterior.' },
+  massa:    { name: 'Sergio Massa',        emoji: '📊', bio: 'Ex ministro peronista. Técnico y defensivo. Señala que la recuperación se construyó sobre bases que él dejó.' },
+  larreta:  { name: 'Horacio Larreta',     emoji: '🏙️', bio: 'PRO moderado. Usa datos regionales para hablar de desigualdad interprovincial. Propone federalismo fiscal.' },
+  grabois:  { name: 'Juan Grabois',        emoji: '🔴', bio: 'Izquierda social. Centra en desempleo en NOA, caída del consumo popular y 38% de pobreza.' }
+};
 
-const regions = [
-  { name:'GBA / Buenos Aires', val:100, color:'#3d8bff' },
-  { name:'Pampeana',           val:91,  color:'#3dd68c' },
-  { name:'Patagonia',          val:82,  color:'#3dd68c' },
-  { name:'Cuyo',               val:63,  color:'#ffb347' },
-  { name:'NOA',                val:48,  color:'#ff5f5f' },
-  { name:'NEA',                val:41,  color:'#ff5f5f' },
-];
-
-const PERSONAS = [
-  { id:'milei',    name:'Javier Milei',        role:'Presidente — La Libertad Avanza', emoji:'🦁',
-    tags:['tag-amber','tag-blue'], tl:['Libertario','Ajuste'], spin:'positive',
-    bio:'Resalta el ajuste fiscal, la baja de inflación mensual y el superávit como victorias históricas. Minimiza la caída del consumo como "dolor necesario". Proyecta futuro brillante citando la tendencia descendente de inflación.' },
-  { id:'cfk',      name:'Cristina Fernández',  role:'Exvicepresidenta — Unión por la Patria', emoji:'✊',
-    tags:['tag-red','tag-purple'], tl:['Peronismo','Oposición'], spin:'negative',
-    bio:'Enfatiza la caída del salario real (-18% vs 2022), el desempleo subiendo y la pobreza al 38%. Cuestiona la legitimidad del ajuste. Compara con gestión 2019-2023.' },
-  { id:'bullrich', name:'Patricia Bullrich',    role:'Ministra de Seguridad — PRO', emoji:'⚖️',
-    tags:['tag-blue','tag-green'], tl:['PRO','Gestión'], spin:'positive',
-    bio:'Celebra la estabilización macro y el orden fiscal. Enfatiza la baja de inflación como logro. Compara con el caos del gobierno anterior. Mensaje de orden y recuperación.' },
-  { id:'massa',    name:'Sergio Massa',         role:'Exministro de Economía', emoji:'📊',
-    tags:['tag-red','tag-amber'], tl:['Peronismo','Ex-gestión'], spin:'mixed',
-    bio:'Contextualiza los datos actuales contra el shock de 2024. Señala que la recuperación parcial se construyó sobre bases que él dejó. Técnico, matizado y defensivo.' },
-  { id:'larreta',  name:'Horacio R. Larreta',   role:'Exjefe de Gobierno — PRO', emoji:'🏙️',
-    tags:['tag-blue','tag-green'], tl:['PRO','Federal'], spin:'mixed',
-    bio:'Usa datos regionales para hablar de desigualdad interprovincial. Propone federalismo fiscal. Diferencia resultados de CABA vs interior. Moderado y propositivo.' },
-  { id:'grabois',  name:'Juan Grabois',          role:'Frente Patria Grande', emoji:'🔴',
-    tags:['tag-red','tag-red'], tl:['Izquierda','Social'], spin:'negative',
-    bio:'Se centra en desempleo en NOA, caída del consumo popular y 38% de pobreza. Cuestiona toda narrativa oficial. Denuncia el ajuste como ataque a los sectores populares.' },
-];
-
-const DATA_CONTEXT = `Datos económicos Argentina (Mayo 2026):
+const DATA_CONTEXT = `Datos económicos Argentina (Mayo 2026, simulados):
 - PBI: +2.8% anual. Recuperación desde -5.1% Q1 2024. Positivo desde Q1 2025.
-- Inflación IPC anual: 142.3%. Mayo 2026 mensual: 2.1%. Tendencia descendente sostenida desde 2024.
-- Desempleo: 7.1% nacional (+0.3pp vs trimestre anterior). Salta 10.1%, Jujuy 11.3%, Neuquén 4.1%, Chubut 3.9%.
+- Inflación IPC anual: 142.3%. Mayo 2026 mensual: 2.1%. Tendencia descendente sostenida.
+- Inflación histórica: 2022: 94.8%, 2023: 211.4%, 2024: 87.0%, 2025: 29.0%.
+- Desempleo: 7.1% nacional (+0.3pp vs trim. ant). Jujuy 11.3%, Salta 10.1%, Neuquén 4.1%.
 - Reservas BCRA: USD 28.4B (+$3.1B en 3 meses).
 - Exportaciones: Soja 33%, industria 24%, minería 14%, petróleo 11%, otros agro 10%, servicios 8%.
-- Regiones (índice inversión): GBA 100, Pampeana 91, Patagonia 82, Cuyo 63, NOA 48, NEA 41.
-- Neuquén: PBI $8.9B, var +6.2% (líder nacional). Jujuy: $2.3B, +5.1% (litio). Buenos Aires: $48.2B, +3.1%.
-- Salario real: -18% vs 2022 en términos reales.
-- Pobreza estimada: 38% (fuente privada).
-- Superávit fiscal primario: 1.2% del PBI (logro de gestión actual).`;
+- Salario real: -18% vs 2022. Pobreza estimada: 38%. Superávit fiscal: 1.2% del PBI.
+- Neuquén lidera crecimiento provincial (+6.2%). Jujuy crece +5.1% (litio).`;
 
-// ── CHARTS ─────────────────────────────────────────────────
-function initCharts() {
-  const gridColor = 'rgba(255,255,255,0.04)';
-  const tickColor = '#3a4560';
+// ── CHART INSTANCES ───────────────────────────────────────
+const charts = { 1: null, 2: null };
 
-  new Chart(document.getElementById('inflChart'), {
-    type: 'line',
+function getFreqKey(cardNum) {
+  return document.getElementById('frec' + cardNum).value;
+}
+function getPeriodKey(cardNum) {
+  return document.getElementById('per' + cardNum).value;
+}
+function getVarKey(cardNum) {
+  return document.getElementById('var' + cardNum).value;
+}
+
+function sliceCount(freq, period) {
+  if (period === 'all') return Infinity;
+  return { monthly: { '1y': 12, '2y': 24 }, quarterly: { '1y': 4, '2y': 8 }, annual: { '1y': 2, '2y': 4 } }[freq]?.[period] ?? Infinity;
+}
+
+function getSeries(varKey, freq) {
+  const v = VARIABLES[varKey];
+  if (freq === 'monthly') return v.monthly || v.quarterly;
+  if (freq === 'quarterly') return v.quarterly;
+  if (freq === 'annual') return v.annual;
+  return v.quarterly;
+}
+
+function applyPeriod(series, freq, period) {
+  const n = sliceCount(freq, period);
+  if (n === Infinity) return series;
+  return { labels: series.labels.slice(-n), data: series.data.slice(-n) };
+}
+
+function updateFreqOptions(cardNum) {
+  const varKey = getVarKey(cardNum);
+  const v = VARIABLES[varKey];
+  const frecSel = document.getElementById('frec' + cardNum);
+  const monthlyOpt = frecSel.querySelector('option[value="monthly"]');
+  monthlyOpt.disabled = !v.hasMonthly;
+  if (!v.hasMonthly && frecSel.value === 'monthly') {
+    frecSel.value = 'quarterly';
+  }
+}
+
+function buildChartConfig(varKey, labels, data) {
+  const v = VARIABLES[varKey];
+  const isBar = v.chartType === 'bar';
+  const gc = 'rgba(255,255,255,0.04)';
+  const tc = '#3a4560';
+
+  return {
+    type: v.chartType,
     data: {
-      labels: months,
-      datasets: [
-        { label:'IPC general', data: ipcGen,
-          borderColor:'#3d8bff', backgroundColor:'rgba(61,139,255,0.07)',
-          borderWidth:2, pointRadius:2, pointHoverRadius:4, fill:true, tension:0.4 },
-        { label:'Alimentos', data: ipcFood,
-          borderColor:'#ffb347', borderDash:[4,3],
-          backgroundColor:'transparent', borderWidth:1.5, pointRadius:0, tension:0.4 }
-      ]
+      labels,
+      datasets: [{
+        label: v.label,
+        data,
+        borderColor: isBar ? data.map(d => d >= 0 ? '#3dd68c' : '#ff5f5f') : v.color,
+        backgroundColor: isBar ? data.map(d => d >= 0 ? 'rgba(61,214,140,0.65)' : 'rgba(255,95,95,0.65)') : v.bgColor,
+        borderWidth: isBar ? 1 : 2,
+        pointRadius: isBar ? 0 : 2,
+        pointHoverRadius: 4,
+        fill: !isBar,
+        tension: 0.4
+      }]
     },
     options: {
-      responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ display:false } },
-      scales:{
-        x:{ ticks:{ color:tickColor, font:{size:10}, maxRotation:45, autoSkip:true, maxTicksLimit:7 }, grid:{ color:gridColor } },
-        y:{ ticks:{ color:tickColor, font:{size:10}, callback: v => v+'%' }, grid:{ color:gridColor } }
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: tc, font: { size: 8 }, maxRotation: 40, autoSkip: true, maxTicksLimit: 5 }, grid: { color: gc } },
+        y: {
+          ticks: { color: tc, font: { size: 8 }, callback: val => val + v.unit },
+          grid: { color: gc }
+        }
       }
     }
-  });
+  };
+}
 
-  new Chart(document.getElementById('pbiChart'), {
-    type:'bar',
-    data:{
-      labels: pbiQ,
-      datasets:[{ label:'PBI', data: pbiV,
-        backgroundColor: pbiV.map(v => v>=0 ? 'rgba(61,214,140,0.7)' : 'rgba(255,95,95,0.7)'),
-        borderColor:      pbiV.map(v => v>=0 ? '#3dd68c' : '#ff5f5f'),
-        borderWidth:1
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{ display:false } },
-      scales:{
-        x:{ ticks:{ color:tickColor, font:{size:10} }, grid:{ color:gridColor } },
-        y:{ ticks:{ color:tickColor, font:{size:10}, callback: v=>v+'%' }, grid:{ color:gridColor } }
-      }
+function updateCard(n) {
+  updateFreqOptions(n);
+
+  const varKey = getVarKey(n);
+  const freq   = getFreqKey(n);
+  const period = getPeriodKey(n);
+  const v      = VARIABLES[varKey];
+  const raw    = getSeries(varKey, freq);
+  const { labels, data } = applyPeriod(raw, freq, period);
+
+  // Update big value
+  const latest = data[data.length - 1];
+  const prev   = data[data.length - 2] ?? latest;
+  const delta  = latest - prev;
+  const sign   = delta >= 0 ? '+' : '';
+  const prefix = varKey === 'reservas' ? 'USD $' : '';
+
+  const valEl   = document.getElementById('val' + n);
+  const deltaEl = document.getElementById('delta' + n);
+  valEl.textContent  = prefix + latest.toFixed(1) + v.unit;
+  valEl.className    = 'card-big-value ' + v.valueClass;
+  deltaEl.textContent = sign + delta.toFixed(1) + v.unit + ' vs anterior';
+
+  // Rebuild or update chart
+  const canvas = document.getElementById('chart' + n);
+  if (charts[n]) {
+    // If chart type changed, destroy and recreate
+    if (charts[n].config.type !== v.chartType) {
+      charts[n].destroy();
+      charts[n] = new Chart(canvas, buildChartConfig(varKey, labels, data));
+      return;
     }
-  });
-
-  new Chart(document.getElementById('expChart'), {
-    type:'doughnut',
-    data:{
-      labels:['Soja y deriv.','Industria manuf.','Minería','Petróleo','Otros agro','Servicios'],
-      datasets:[{ data:[33,24,14,11,10,8],
-        backgroundColor:['#3d8bff','#3dd68c','#ffb347','#ff5f5f','#2dd4bf','#a78bfa'],
-        borderColor:'#0e1420', borderWidth:2
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{
-        legend:{ display:false },
-        tooltip:{ callbacks:{ label: ctx => ctx.label+': '+ctx.parsed+'%' } }
-      },
-      cutout:'60%'
-    }
-  });
+    const ds = charts[n].data.datasets[0];
+    charts[n].data.labels = labels;
+    ds.data = data;
+    ds.borderColor = v.chartType === 'bar'
+      ? data.map(d => d >= 0 ? '#3dd68c' : '#ff5f5f')
+      : v.color;
+    ds.backgroundColor = v.chartType === 'bar'
+      ? data.map(d => d >= 0 ? 'rgba(61,214,140,0.65)' : 'rgba(255,95,95,0.65)')
+      : v.bgColor;
+    charts[n].options.scales.y.ticks.callback = val => val + v.unit;
+    charts[n].update();
+  } else {
+    charts[n] = new Chart(canvas, buildChartConfig(varKey, labels, data));
+  }
 }
 
-// ── TABLE ──────────────────────────────────────────────────
-let sortKey = 'des';
-let filteredProv = [...provinces];
+// ── TAB NAVIGATION ────────────────────────────────────────
+function showTab(tab) {
+  document.getElementById('tabTablero').classList.toggle('active', tab === 'tablero');
+  document.getElementById('tabChat').classList.toggle('active', tab === 'chat');
+  document.getElementById('btnTablero').classList.toggle('active', tab === 'tablero');
+  document.getElementById('btnChat').classList.toggle('active', tab === 'chat');
 
-function renderTable() {
-  let sorted = [...filteredProv].sort((a,b) => b[sortKey] - a[sortKey]);
-  document.getElementById('provBody').innerHTML = sorted.map(p => {
-    const dc = p.des > 9 ? 't-red' : p.des < 5 ? 't-green' : 't-amber';
-    const vc = p.var >= 3 ? 't-green' : p.var >= 0 ? '' : 't-red';
-    return `<tr>
-      <td>${p.name}</td>
-      <td class="${dc}">${p.des.toFixed(1)}%</td>
-      <td>${p.inv}</td>
-      <td style="color:var(--muted2)">${p.pbi}</td>
-      <td class="${vc}">${p.var>=0?'+':''}${p.var.toFixed(1)}%</td>
-    </tr>`;
-  }).join('');
+  if (tab === 'chat') {
+    setTimeout(() => document.getElementById('chatInput').focus(), 100);
+  }
 }
 
-function filterTable() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  filteredProv = provinces.filter(p => p.name.toLowerCase().includes(q));
-  renderTable();
+// ── CONVERSATION ──────────────────────────────────────────
+let convChartCounter = 0;
+
+function addUserMessage(text) {
+  const ph = document.getElementById('chatPlaceholder');
+  if (ph) ph.remove();
+
+  const list = document.getElementById('messagesList');
+  const div = document.createElement('div');
+  div.className = 'msg msg-user';
+  div.innerHTML = `<div class="msg-bubble">${escHtml(text)}</div>`;
+  list.appendChild(div);
+  list.scrollTop = list.scrollHeight;
 }
 
-function setSort(key, btn) {
-  sortKey = key;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderTable();
+function addLoadingMessage() {
+  const list = document.getElementById('messagesList');
+  const div = document.createElement('div');
+  div.className = 'msg msg-ai msg-loading';
+  div.id = 'loadingMsg';
+  div.innerHTML = `<div class="msg-bubble"><div class="loading-dots"><span></span><span></span><span></span></div><span style="font-size:11px;color:var(--muted)">Analizando…</span></div>`;
+  list.appendChild(div);
+  list.scrollTop = list.scrollHeight;
 }
 
-// ── REGIONS ───────────────────────────────────────────────
-function renderRegions() {
-  document.getElementById('regionBars').innerHTML = regions.map(r => `
-    <div class="region-item">
-      <div class="region-row">
-        <span class="region-name">${r.name}</span>
-        <span class="region-val">${r.val}</span>
-      </div>
-      <div class="region-track"><div class="region-fill" style="width:${r.val}%;background:${r.color}"></div></div>
-    </div>`).join('');
-}
-
-// ── PERSONAS ──────────────────────────────────────────────
-function renderPersonas() {
-  document.getElementById('personaList').innerHTML = PERSONAS.map(p => `
-    <div class="persona-card" id="pc-${p.id}" onclick="selectPersona('${p.id}')">
-      <div class="persona-top">
-        <div class="persona-emoji">${p.emoji}</div>
-        <div>
-          <div class="persona-name">${p.name}</div>
-          <div class="persona-role">${p.role}</div>
-        </div>
-      </div>
-      <div class="persona-tags">
-        ${p.tags.map((t,i) => `<span class="tag ${t}">${p.tl[i]}</span>`).join('')}
-      </div>
-    </div>`).join('');
-}
-
-let selectedPersona = null;
-let currentMode = 'fact';
-
-function selectPersona(id) {
-  selectedPersona = PERSONAS.find(p => p.id === id);
-  document.querySelectorAll('.persona-card').forEach(c => c.classList.remove('selected'));
-  document.getElementById('pc-'+id).classList.add('selected');
-  document.getElementById('stmtInput').placeholder = `¿Qué diría ${selectedPersona.name} sobre la economía?`;
-}
-
-function setMode(m) {
-  currentMode = m;
-  selectedPersona = null;
-  document.getElementById('modeFactBtn').classList.toggle('active', m==='fact');
-  document.getElementById('modePersonaBtn').classList.toggle('active', m==='persona');
-  document.getElementById('quickSection').style.display = m==='fact' ? 'block' : 'none';
-  const ps = document.getElementById('personaSection');
-  ps.style.display = m==='persona' ? 'flex' : 'none';
-  document.getElementById('stmtInput').placeholder = m==='persona' ? 'Seleccioná un político primero…' : 'Escribí una afirmación…';
-  resetStory();
-}
-
-function useQuick(text) {
-  document.getElementById('stmtInput').value = text;
-  analyze();
-}
-
-function switchTab(tab, btn) {
-  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-}
-
-// ── STORY ─────────────────────────────────────────────────
-function resetStory() {
-  document.getElementById('storyMessages').innerHTML = `
-    <div class="placeholder-msg" id="placeholderMsg">
-      <div class="placeholder-icon"><i class="ti ti-sparkles"></i></div>
-      <div class="placeholder-title">Analizá cualquier afirmación</div>
-      <div class="placeholder-sub">Escribí un statement sobre la economía argentina, o elegí un político para ver cómo armaría su relato con estos datos.</div>
-    </div>`;
+function removeLoadingMessage() {
+  const el = document.getElementById('loadingMsg');
+  if (el) el.remove();
 }
 
 function verdictClass(v) {
   if (!v) return 'v-partial';
   const u = v.toUpperCase();
-  if (u.includes('FALSO')||u.includes('FRACASO')||u.includes('INCORRECTO')) return 'v-false';
-  if (u.includes('VERDADERO')||u.includes('LOGRO')||u.includes('CORRECTO')||u.includes('REAL')) return 'v-true';
+  if (u.includes('FALSO') || u.includes('INCORRECT')) return 'v-false';
+  if (u.includes('VERDADERO') || u.includes('CORRECTO') || u.includes('LOGRO')) return 'v-true';
   return 'v-partial';
 }
 
-async function analyze() {
-  const input = document.getElementById('stmtInput');
-  const stmt = input.value.trim();
-  if (!stmt) return;
-  if (currentMode==='persona' && !selectedPersona) {
-    document.getElementById('stmtInput').placeholder = '⚠ Seleccioná un político primero';
-    return;
+function addAIMessage(result, personaKey) {
+  const list = document.getElementById('messagesList');
+  const div = document.createElement('div');
+  div.className = 'msg msg-ai';
+  const p = PERSONAS[personaKey];
+
+  const metaHtml = `<div class="msg-meta">${p.emoji} ${p.name}</div>`;
+  const verdictHtml = result.verdict
+    ? `<div class="msg-verdict ${verdictClass(result.verdict)}">${result.verdict}</div>`
+    : '';
+
+  // Build inline charts HTML
+  const evidence = result.evidence || [];
+  let chartsHtml = '';
+  const chartIds = [];
+  if (evidence.length) {
+    chartsHtml = '<div class="conv-charts">';
+    evidence.forEach(varKey => {
+      if (!VARIABLES[varKey]) return;
+      const cid = 'conv-c-' + (++convChartCounter);
+      chartIds.push({ cid, varKey });
+      chartsHtml += `
+        <div class="conv-chart-card">
+          <div class="conv-chart-title">${VARIABLES[varKey].label}</div>
+          <div class="conv-chart-wrap"><canvas id="${cid}"></canvas></div>
+        </div>`;
+    });
+    chartsHtml += '</div>';
   }
 
-  const btn = document.getElementById('sendBtn');
-  btn.disabled = true;
-  const msgs = document.getElementById('storyMessages');
-  msgs.innerHTML = `<div class="loading-card"><div class="loading-dots"><span></span><span></span><span></span></div><div class="loading-txt">Analizando con los datos del dashboard…</div></div>`;
+  div.innerHTML = `
+    ${metaHtml}
+    <div class="msg-bubble">
+      ${verdictHtml}
+      <div>${(result.answer || '').replace(/\n/g, '<br>')}</div>
+      ${chartsHtml}
+    </div>`;
 
-  const isPersona = currentMode==='persona';
+  list.appendChild(div);
+  list.scrollTop = list.scrollHeight;
+
+  // Init inline charts after DOM insert
+  requestAnimationFrame(() => {
+    chartIds.forEach(({ cid, varKey }) => initConvChart(cid, varKey));
+  });
+}
+
+function initConvChart(canvasId, varKey) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const v = VARIABLES[varKey];
+  const series = v.monthly || v.quarterly;
+  const isBar = v.chartType === 'bar';
+
+  new Chart(canvas, {
+    type: v.chartType,
+    data: {
+      labels: series.labels,
+      datasets: [{
+        data: series.data,
+        borderColor: isBar ? series.data.map(d => d >= 0 ? '#3dd68c' : '#ff5f5f') : v.color,
+        backgroundColor: isBar ? series.data.map(d => d >= 0 ? 'rgba(61,214,140,0.65)' : 'rgba(255,95,95,0.65)') : v.bgColor,
+        borderWidth: isBar ? 1 : 1.5,
+        pointRadius: 0,
+        fill: !isBar, tension: 0.4
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#3a4560', font: { size: 7 }, maxTicksLimit: 5, autoSkip: true }, grid: { display: false } },
+        y: { ticks: { color: '#3a4560', font: { size: 7 }, callback: val => val + v.unit }, grid: { color: 'rgba(255,255,255,0.04)' } }
+      }
+    }
+  });
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text  = input.value.trim();
+  if (!text) return;
+
+  const personaKey = document.getElementById('personaSelect').value;
+  const p = PERSONAS[personaKey];
+  const btn = document.getElementById('sendBtn');
+
+  input.value = '';
+  btn.disabled = true;
+  addUserMessage(text);
+  addLoadingMessage();
+
+  const isPersona = personaKey !== 'analista';
 
   const prompt = isPersona
-    ? `Sos ${selectedPersona.name}. Perfil: ${selectedPersona.bio}
-Un periodista te pregunta: "${stmt}"
-Datos disponibles del dashboard:
+    ? `Sos ${p.name}. Perfil: ${p.bio}
+Un periodista te pregunta: "${text}"
+Datos disponibles:
 ${DATA_CONTEXT}
-Hacé cherry-picking de los datos convenientes. Sé fiel al estilo de ${selectedPersona.name}.
-Respondé SOLO con JSON sin markdown ni backticks:
-{"verdict":"tu posición en 2-3 palabras en MAYÚSCULAS","headline":"titular en tu voz 8-12 palabras","story":"discurso político 3-4 párrafos 150-200 palabras con datos cherry-picked, usa etiquetas HTML <strong> para cifras clave","pills":[{"label":"dato destacado","type":"good|bad|warn|neutral"}],"bars":[{"label":"indicador","value":0-100,"color":"#hex"}],"sources":["fuentes que citarías"]}`
-    : `Sos un analista económico experto en Argentina. El usuario afirma: "${stmt}"
-Usando SOLO estos datos:
+Hacé cherry-picking de los datos que te convienen. Sé fiel al estilo de ${p.name}.
+Respondé SOLO con JSON sin markdown:
+{"answer":"tu discurso político, 3 párrafos, 150-200 palabras, usa <strong> para cifras clave","evidence":["ipc"|"pbi"|"desempleo"|"reservas" — máximo 2 variables relevantes],"verdict":"tu posición política en 2-3 palabras en MAYÚSCULAS"}`
+    : `Sos un analista económico experto en Argentina. El usuario pregunta: "${text}"
+Datos disponibles:
 ${DATA_CONTEXT}
-Respondé SOLO con JSON sin markdown ni backticks:
-{"verdict":"VERDADERO|FALSO|PARCIALMENTE VERDADERO","headline":"título periodístico 8-12 palabras","story":"narrativa 3-4 párrafos 150-200 palabras con storyline periodístico, cita datos concretos, usa <strong> para cifras clave","pills":[{"label":"dato clave","type":"good|bad|warn|neutral"}],"bars":[{"label":"indicador","value":0-100,"color":"#hex"}],"sources":["INDEC","BCRA","Ministerio de Economía"]}`;
+Respondé SOLO con JSON sin markdown:
+{"answer":"análisis periodístico objetivo, 3 párrafos, 150-200 palabras, usa <strong> para cifras clave, explica contexto y tendencias","evidence":["ipc"|"pbi"|"desempleo"|"reservas" — máximo 2 variables más relevantes para la pregunta],"verdict":"VERDADERO|FALSO|PARCIALMENTE VERDADERO|CONTEXTO"}`;
 
   try {
     const res = await fetch('/api/analyze', {
@@ -863,92 +757,32 @@ Respondé SOLO con JSON sin markdown ni backticks:
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ prompt })
     });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error || `HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    const clean = data.text.replace(/```json|```/g, '').trim();
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const { text: raw } = await res.json();
+    const clean = raw.replace(/```json|```/g, '').trim();
     const result = JSON.parse(clean);
-    renderStory(stmt, result, isPersona);
-  } catch(e) {
-    msgs.innerHTML = `<div style="background:rgba(255,95,95,0.1);border:1px solid rgba(255,95,95,0.2);border-radius:8px;padding:14px;font-size:12px;color:var(--red)"><i class="ti ti-alert-circle"></i> Error al procesar: ${e.message}</div>`;
+    removeLoadingMessage();
+    addAIMessage(result, personaKey);
+  } catch (e) {
+    removeLoadingMessage();
+    const list = document.getElementById('messagesList');
+    const err = document.createElement('div');
+    err.className = 'msg msg-ai';
+    err.innerHTML = `<div class="msg-bubble" style="color:var(--red)"><i class="ti ti-alert-circle"></i> Error: ${escHtml(e.message)}</div>`;
+    list.appendChild(err);
   }
   btn.disabled = false;
+  input.focus();
 }
 
-function renderStory(stmt, r, isPersona) {
-  const msgs = document.getElementById('storyMessages');
-  const p = isPersona ? selectedPersona : null;
-
-  const headerLeft = p
-    ? `<div class="persona-header"><div class="persona-mini-avatar">${p.emoji}</div><div><div style="font-size:11px;font-weight:500;font-family:var(--font-display)">${p.name}</div><div style="font-size:10px;color:var(--muted)">${p.role}</div></div></div>`
-    : `<div style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;font-family:var(--font-mono)"><i class="ti ti-shield-check"></i> Fact-check</div>`;
-
-  const pillsHtml = (r.pills||[]).map(p =>
-    `<span class="d-pill d-${p.type||'neutral'}">${p.label}</span>`).join('');
-
-  const barsHtml = (r.bars||[]).length ? `
-    <div class="mini-bars">
-      <div class="mini-bars-label">${isPersona ? 'Datos priorizados' : 'Indicadores relevantes'}</div>
-      ${r.bars.map(b => `
-        <div class="mini-bar-row">
-          <div class="mini-bar-name">${b.label}</div>
-          <div class="mini-track"><div class="mini-fill" style="width:${Math.min(b.value,100)}%;background:${b.color||'#3d8bff'}"></div></div>
-          <div class="mini-num">${Math.round(b.value)}</div>
-        </div>`).join('')}
-    </div>` : '';
-
-  const cherryNote = isPersona ? `<div class="cherry-note"><i class="ti ti-info-circle"></i> Este relato usa cherry-picking político. ${p.name} omite deliberadamente algunos datos del dashboard.</div>` : '';
-
-  const srcs = (r.sources||[]).map(s => `<span class="src-tag"><i class="ti ti-database"></i>${s}</span>`).join('');
-
-  msgs.innerHTML = `
-    <div class="story-card">
-      <div class="story-card-header">
-        ${headerLeft}
-        <span class="verdict-pill ${verdictClass(r.verdict)}">${r.verdict||'ANÁLISIS'}</span>
-      </div>
-      <div class="story-card-body">
-        <div class="story-headline">${r.headline||''}</div>
-        <div class="stmt-quote">"${stmt}"</div>
-        <div class="data-pills">${pillsHtml}</div>
-        <div class="story-text">${(r.story||'').replace(/\n/g,'<br>')}</div>
-        ${barsHtml}
-        ${cherryNote}
-        <div class="src-row">${srcs}</div>
-      </div>
-    </div>`;
-  msgs.scrollTop = msgs.scrollHeight;
-}
-
-// ── MOBILE NAV ────────────────────────────────────────────
-function mobileSwitch(panel) {
-  const dash = document.getElementById('dashPanel');
-  const chat = document.querySelector('.chat-panel');
-  const btnDash = document.getElementById('mobileNavDash');
-  const btnChat = document.getElementById('mobileNavChat');
-
-  if (panel === 'dash') {
-    dash.classList.remove('mobile-hidden');
-    chat.classList.remove('mobile-active');
-    btnDash.classList.add('active');
-    btnChat.classList.remove('active');
-  } else {
-    dash.classList.add('mobile-hidden');
-    chat.classList.add('mobile-active');
-    btnChat.classList.add('active');
-    btnDash.classList.remove('active');
-  }
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
 
 // ── INIT ──────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  initCharts();
-  renderTable();
-  renderRegions();
-  renderPersonas();
-  document.getElementById('personaSection').style.display = 'none';
+  updateCard(1);
+  updateCard(2);
 });
 </script>
 </body>
