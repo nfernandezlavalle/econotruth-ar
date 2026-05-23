@@ -1,0 +1,16 @@
+{
+  "name": "econotruth-ar",
+  "version": "1.0.0",
+  "description": "Dashboard económico Argentina con análisis IA",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "export $(grep -v '^#' .env | xargs) && node server.js",
+    "dev": "export $(grep -v '^#' .env | xargs) && node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
